@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker - Dashboard</title>
+    <!-- Google Fonts for High-Fidelity Typography Mapping -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- Premium Aurora Flowing Radial Ambient Processing Environment Layers Background Structure -->
+    <div class="aurora-ambient-viewport-wrapper"></div>
+
+    <!-- Main Core Workspace Container -->
+    <div class="container">
+
+        <!-- Header Component -->
+        <header>
+            <h1>💰 Smart Expense Tracker</h1>
+            <button id="logoutBtn">Logout</button>
+        </header>
+
+        <!-- Welcome Context Card -->
+        <div class="welcome-card">
+            <h2 id="welcomeUser">Welcome User 👋</h2>
+            <p>Track your expenses and manage your money wisely.</p>
+        </div>
+
+        <!-- Quick Metrics Scoreboard Grid Framework -->
+        <div class="stats">
+            <div class="card">
+                <h3>Total Expense</h3>
+                <p id="totalExpense">₹0</p>
+            </div>
+            <div class="card">
+                <h3>Food</h3>
+                <p id="foodExpense">₹0</p>
+            </div>
+            <div class="card">
+                <h3>Travel</h3>
+                <p id="travelExpense">₹0</p>
+            </div>
+            <div class="card">
+                <h3>Shopping</h3>
+                <p id="shoppingExpense">₹0</p>
+            </div>
+        </div>
+
+        <!-- Two-Column Workspace Split Layout Grid -->
+        <div class="workspace-layout">
+            
+            <!-- LEFT WORKSPACE COLUMN: INPUT DATA FIELDS PANEL -->
+            <div class="left-working-column" style="display: flex; flex-direction: column; gap: 20px;">
+                
+                <!-- Section 1: Expense Input Handling Form -->
+                <div class="panel-section">
+                    <h2>📝 Add New Expense</h2>
+                    <form id="expenseForm">
+                        <input type="text" id="expenseName" placeholder="Expense Name (e.g., Dinner, Petrol)" required>
+                        <input type="number" id="expenseAmount" placeholder="Amount (₹)" required>
+                        <select id="expenseCategory">
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                        </select>
+                        <input type="date" id="expenseDate" required>
+                        <button type="submit">Add Expense</button>
+                    </form>
+                </div>
+
+                <!-- Section 2: Budget Target Cap Tracker Tool -->
+                <div class="panel-section">
+                    <h2>🎯 Target Budget Tracker</h2>
+                    <div class="budget-row">
+                        <input type="number" id="budgetInput" placeholder="Enter Monthly Budget Constraint">
+                        <button id="saveBudgetBtn" class="action-btn">Save</button>
+                    </div>
+                    <div class="budget-status-text">
+                        <div id="budgetAmount">Budget : ₹0</div>
+                        <div id="remainingAmount">Remaining : ₹0</div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Dynamic Data Search Filters Panel -->
+                <div class="panel-section">
+                    <h2>🔍 Real-Time Operations Logs Filter</h2>
+                    <div id="filterGroup" style="display: flex; flex-direction: column; gap: 10px;">
+                        <input type="text" id="searchInput" placeholder="Search item label parameters...">
+                        <select id="filterCategory">
+                            <option value="all">All Categories</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT WORKSPACE COLUMN: LIVE METRICS DATA OUTPUT PANEL -->
+            <div class="right-working-column" style="display: flex; flex-direction: column; gap: 20px;">
+                
+                <!-- Section 4: Live Interactive Analytics Chart.js Canvas -->
+                <div class="panel-section">
+                    <h2>📊 Graphical Expense Analytics</h2>
+                    <div style="position: relative; width: 100%; max-height: 240px; display: flex; justify-content: center;">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Section 5: Real-Time Scrollable Structural Transaction History Log -->
+                <div class="panel-section">
+                    <h2>📜 Historical Transaction Entry Logs</h2>
+                    <ul id="expenseList">
+                        <!-- Dynamic script engine nodes mount here inside DOM tree list arrays -->
+                    </ul>
+                </div>
+
+                <!-- Section 6: Macro Monthly Rollup Aggregate Summary Wrapper -->
+                <div class="panel-section">
+                    <h2>📅 Automated Monthly Rollup</h2>
+                    <div id="monthSummary" style="color: #cbd5e1; font-size: 14px; line-height: 1.5;">
+                        <!-- Periodical time data strings will render natively here -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- External Script Dependency Library Mount Blocks -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

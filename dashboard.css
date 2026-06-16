@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+    min-height: 100vh;
+    padding: 20px;
+    background: #0b0c16; /* Clean premium dark dashboard base slate mapping */
+    color: white;
+    position: relative;
+}
+
+/* =========================================================================
+   DYNAMIC SMOOTH AURORA GRADIENT ENGINE
+========================================================================= */
+.aurora-ambient-viewport-wrapper {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    z-index: -1; /* Keeps layout stream always background safe back layer behind dashboard modules */
+    background: linear-gradient(125deg, #0b0c16 20%, #17123a 50%, #0a1b29 80%);
+    background-size: 300% 300%;
+    animation: cascadingAuroraFlow 16s infinite alternate ease-in-out;
+}
+@keyframes cascadingAuroraFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 50% 100%; }
+}
+
+/* =========================================================================
+   CORE CONTAINER STRUCTURE LAYOUT CORES
+========================================================================= */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+header h1 { font-size: 26px; font-weight: 600; letter-spacing: 0.3px; }
+#logoutBtn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 71, 87, 0.85);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.2s;
+}
+#logoutBtn:hover { background: #ff3742; transform: scale(1.02); }
+.welcome-card {
+    padding: 22px 25px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.welcome-card h2 { font-size: 24px; margin-bottom: 5px; font-weight: 600; }
+.welcome-card p { color: #cbd5e1; font-size: 15px; }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+.card h3 { margin-bottom: 8px; font-size: 15px; color: #94a3b8; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.card p { font-size: 28px; font-weight: 700; }
+.workspace-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+@media(max-width: 850px) {
+    .workspace-layout { grid-template-columns: 1fr; }
+}
+.panel-section {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.panel-section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+    letter-spacing: 0.3px;
+}
+#expenseForm { display: flex; flex-direction: column; gap: 14px; }
+#expenseForm input, #expenseForm select {
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111322;
+    font-weight: 500;
+}
+#expenseForm button, .action-btn {
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #10b981, #059669);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+#expenseForm button:hover, .action-btn:hover { opacity: 0.95; }
+.budget-row { display: flex; gap: 10px; }
+.budget-row input { flex: 1; padding: 12px; border-radius: 10px; border: none; background: rgba(255, 255, 255, 0.92); color: #111; }
+.budget-status-text { font-size: 16px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; }
+#expenseList { list-style: none; max-height: 350px; overflow-y: auto; padding-right: 5px; }
+#expenseList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+.item-left-desc h4 { font-size: 16px; font-weight: 600; color: #f8fafc; }
+.item-left-desc span { font-size: 12px; color: #94a3b8; }
+.item-right-values { display: flex; align-items: center; gap: 15px; }
+.item-amount-val { font-size: 18px; font-weight: 700; color: #f8fafc; }
+.deleteBtn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 71, 87, 0.15);
+    color: #ff4757;
+    cursor: pointer;
+    font-weight: 600;
+    border: 1px solid rgba(255, 71, 87, 0.25);
+    transition: all 0.2s;
+}
+.deleteBtn:hover { background: #ff4757; color: white; }
+@media(max-width: 768px) {
+    header { flex-direction: column; gap: 15px; }
+    #expenseList li { flex-direction: column; gap: 12px; }
+    .item-right-values { flex-direction: column; gap: 8px; }
+}
